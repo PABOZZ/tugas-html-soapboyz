@@ -1,0 +1,41 @@
+### 1. GET - Ambil Semua Pesanan
+GET http://localhost:3000/orders
+
+### 2. POST - Tambah Pesanan Baru
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "customerName": "Citra Kirana",
+  "service": "Unyellowing",
+  "price": 60000,
+  "isPaid": false
+}
+
+### 3. GET - Ambil Detail 1 Pesanan (ID 3)
+GET http://localhost:3000/orders/3
+
+### 4. PATCH - Ubah Status & Pembayaran Pesanan (ID 3)
+PATCH http://localhost:3000/orders/3
+Content-Type: application/json
+
+{
+  "status": "Proses Cuci",
+  "isPaid": true
+}
+
+### 5. DELETE - Hapus Pesanan (ID 3)
+DELETE http://localhost:3000/orders/3
+
+### 6. Uji Error 404 (NotFoundException - ID Tidak Ditemukan)
+GET http://localhost:3000/orders/999
+
+### 7. Uji Error 409 (ConflictException - Pesanan Aktif Duplikat)
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "customerName": "Ahmad Fikri",
+  "service": "Deep Cleaning",
+  "price": 45000
+}

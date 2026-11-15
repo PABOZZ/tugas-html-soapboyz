@@ -30,3 +30,14 @@ Saya menggunakan 3 *state* React untuk mengontrol siklus *fetch* data, yaitu `me
 - **Loading:** Pada awal fungsi, `setLoading(true)` dipanggil. Di UI, ini direspons dengan merender komponen indikator "*Sedang memuat data...*".
 - **Error & Interaksi:** Jika *response* tidak ok atau koneksi gagal, blok `catch (err)` akan menangkap *error* dan menyimpannya di *state* `error`. Hal ini memicu *conditional rendering* yang menampilkan pesan kegagalan beserta tombol **"Coba Lagi"**. Tombol ini diberi *event handler* `onClick={fetchMembers}` untuk memanggil ulang API jika ditekan.
 - **Pembersihan:** Blok `finally` memastikan `setLoading(false)` dijalankan apapun hasil akhirnya.
+
+## Soapboyz Laundry - Fullstack Web Application (Tugas Bab 9)
+
+**Deskripsi Proyek:**
+Soapboyz Laundry adalah aplikasi manajemen pesanan layanan cuci sepatu berbasis web. Pada tahap ini, aplikasi telah dikembangkan menjadi arsitektur *fullstack* yang menghubungkan *frontend* **React + Tailwind CSS** dengan *backend* **NestJS (struktur MVC)**.
+
+**Fitur Backend & Integrasi:**
+- **Resource Utama (`orders`):** Mengelola data pesanan (`id`, `customerName`, `service`, `price`, `status`, `isPaid`).
+- **Arsitektur MVC & CRUD:** Implementasi `OrdersController` dan `OrdersService` dengan penyimpanan *array* di memori untuk operasi `GET`, `POST`, `PATCH`, dan `DELETE`.
+- **Validasi & Exception Handling:** Menggunakan `CreateOrderDto` & `UpdateOrderDto` dengan `ValidationPipe` global, serta penanganan *error* `NotFoundException` (404) dan `ConflictException` (409).
+- **Dokumentasi Pengujian:** Seluruh *screenshot* pengujian REST Client dan alur CRUD *frontend* tersimpan di folder `docs/screenshots/`.

@@ -1,26 +1,34 @@
 import React, { useState } from 'react';
 
 export default function OrderForm({ onAddOrder }) {
-  const [nama, setNama] = useState('');
-  const [layanan, setLayanan] = useState('Fast Cleaning');
+  const [customerName, setCustomerName] = useState('');
+  const [service, setService] = useState('Fast Cleaning');
+  const [price, setPrice] = useState(25000);
+  const [isPaid, setIsPaid] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleServiceChange = (selectedService) => {
+    setService(selectedService);
+    if (selectedService === 'Fast Cleaning') setPrice(25000);
+    else if (selectedService === 'Deep Cleaning') setPrice(45000);
+    else setPrice(60000);
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!nama) {
-      alert("Nama Pelanggan tidak boleh kosong!");
+    if (!customerName.trim()) {
+      alert('Nama Pelanggan tidak boleh kosong!');
       return;
     }
-    // Membuat data pesanan baru
-    const newOrder = {
-      id: `#SBZ-${Math.floor(Math.random() * 1000)}`,
-      name: nama,
-      service: layanan,
-      status: 'Pesanan Baru'
-    };
-    
-    onAddOrder(newOrder); // Kirim ke App.jsx
-    setNama(''); // Kosongkan form setelah submit
-    alert("Pesanan berhasil ditambahkan!");
+
+    await onAddOrder({
+      customerName,
+      service,
+      price: Number(price),
+      isPaid,
+    });
+
+    setCustomerName('');
+    setIsPaid(false);
   };
 
   return (
@@ -30,28 +38,47 @@ export default function OrderForm({ onAddOrder }) {
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label className="block text-gray-700 font-medium mb-2">Nama Pelanggan</label>
-            <input 
-              type="text" 
-              value={nama}
-              onChange={(e) => setNama(e.target.value)}
-              className="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" 
-              placeholder="Masukkan nama..." 
+            <input
+              type="text"
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              className="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Minimal 3 karakter..."
             />
           </div>
-          <div className="mb-6">
+          <div className="mb-4">
             <label className="block text-gray-700 font-medium mb-2">Pilih Layanan</label>
-            <select 
-              value={layanan}
-              onChange={(e) => setLayanan(e.target.value)}
+            <select
+              value={service}
+              onChange={(e) => handleServiceChange(e.target.value)}
               className="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option>Fast Cleaning</option>
-              <option>Deep Cleaning</option>
-              <option>Unyellowing</option>
+              <option value="Fast Cleaning">Fast Cleaning (Rp 25.000)</option>
+              <option value="Deep Cleaning">Deep Cleaning (Rp 45.000)</option>
+              <option value="Unyellowing">Unyellowing (Rp 60.000)</option>
             </select>
           </div>
+          <div className="mb-4">
+            <label className="block text-gray-700 font-medium mb-2">Harga (Rp)</label>
+            <input
+              type="number"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              className="w-full border border-gray-300 p-2 rounded bg-gray-50"
+            />
+          </div>
+          <div className="mb-6 flex items-center gap-2">
+            <input
+              id="isPaid"
+              type="checkbox"
+              checked={isPaid}
+              onChange={(e) => setIsPaid(e.target.checked)}
+              className="w-4 h-4"
+            />
+            <label htmlFor="isPaid" className="text-gray-700 text-sm">Sudah Lunas</label>
+          </div>
           <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full">
-            Simpan Pesanan
+            Simpan ke Backend
           </button>
         </form>
       </div>
