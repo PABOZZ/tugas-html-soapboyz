@@ -1,9 +1,11 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
-import { AppModule } from './app.module';
+import { AppModule, ObserveInstrument } from './app.module'; // <-- tambahkan ObserveInstrument
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, {
+    instrument: ObserveInstrument, // <-- tambahkan opsi ini
+  });
 
   app.useGlobalPipes(
     new ValidationPipe({

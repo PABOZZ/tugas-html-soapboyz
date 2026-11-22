@@ -26,6 +26,11 @@ export class OrdersController {
     return this.ordersService.findAll();
   }
 
+  @Get('stats')
+  getStats() {
+    return this.ordersService.getStats();
+  }
+
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.ordersService.findOne(id);

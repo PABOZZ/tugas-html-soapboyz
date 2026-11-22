@@ -41,3 +41,22 @@ Soapboyz Laundry adalah aplikasi manajemen pesanan layanan cuci sepatu berbasis 
 - **Arsitektur MVC & CRUD:** Implementasi `OrdersController` dan `OrdersService` dengan penyimpanan *array* di memori untuk operasi `GET`, `POST`, `PATCH`, dan `DELETE`.
 - **Validasi & Exception Handling:** Menggunakan `CreateOrderDto` & `UpdateOrderDto` dengan `ValidationPipe` global, serta penanganan *error* `NotFoundException` (404) dan `ConflictException` (409).
 - **Dokumentasi Pengujian:** Seluruh *screenshot* pengujian REST Client dan alur CRUD *frontend* tersimpan di folder `docs/screenshots/`.
+
+## Soapboyz Laundry - Integrasi PostgreSQL & Prisma ORM (Tugas Bab 10)
+
+**Deskripsi Proyek:**
+Soapboyz Laundry adalah aplikasi manajemen pesanan layanan cuci sepatu berbasis web dengan arsitektur *fullstack* yang menghubungkan *frontend* **React + Tailwind CSS** dengan *backend* **NestJS** dan basis data **PostgreSQL** menggunakan **Prisma ORM**.
+
+**Pembaruan & Fitur Bab 10:**
+- **Basis Data & ORM:** Menggunakan **PostgreSQL 18** lokal (`soapboyz_laundry`) yang terhubung melalui **Prisma ORM v6**.
+- **Model & Migrasi:** Entitas utama `Order` (`id`, `customerName`, `service`, `price`, `status`, `isPaid`, `createdAt`) didefinisikan pada `backend/prisma/schema.prisma` dan dimigrasikan menggunakan `npx prisma migrate dev`.
+- **Persistensi Data (`PrismaService`):** Menggantikan penyimpanan *array* sementara dengan injeksi `PrismaService` ke `OrdersService` tanpa mengubah kode *controller*, sehingga seluruh operasi CRUD (`GET`, `POST`, `PATCH`, `DELETE`) tersimpan permanen di database meskipun server di-*restart*.
+- **Query Lanjutan (Statistik):** Endpoint `GET /orders/stats` memanfaatkan `prisma.order.count()` dan filter `where` untuk menghitung ringkasan total pesanan, status pengerjaan, dan status pembayaran.
+
+**Cara Menjalankan Proyek:**
+1. **Backend (`backend/`):**
+   ```bash
+   cd backend
+   npm install
+   npx prisma migrate dev
+   npm run start:dev
