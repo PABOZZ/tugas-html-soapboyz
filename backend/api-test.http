@@ -39,3 +39,11 @@ Content-Type: application/json
   "service": "Deep Cleaning",
   "price": 45000
 }
+
+### Uji Proteksi Endpoint AI Tanpa Token
+POST http://localhost:3000/ai/parse-order
+Content-Type: application/json
+
+{
+  "rawText": "Atas nama Budi mau Fast Cleaning"
+}

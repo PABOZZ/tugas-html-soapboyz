@@ -3,7 +3,8 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { OrdersModule } from './orders/orders.module';
-import { PrismaModule } from './prisma/prisma.module'; // <-- 1. Tambahkan baris ini
+import { PrismaModule } from './prisma/prisma.module';
+import { AiModule } from './ai/ai.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -14,8 +15,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'backend',
     }),
-    PrismaModule, // <-- 2. Tambahkan baris ini
+    PrismaModule,
     OrdersModule,
+    AiModule,
   ],
   controllers: [AppController],
   providers: [AppService],
